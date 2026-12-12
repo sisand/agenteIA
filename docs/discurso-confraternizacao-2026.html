@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Discurso confraternização 2026</title>
-<meta name="claude:search" content="Roteiro de discurso de fim de ano para ler no celular, em letra grande, dividido em blocos com tempo estimado. Conta a história da empresa desde a fundação, com momentos em que colegas antigos são chamados para contar passagens, faz uma pausa para o quiz e termina falando do futuro: a IA, o mercado das marcas chinesas e um brinde. Visual azul e vermelho, com faixa azul no topo. Tem um modo teleprompter com rolagem automática, controle de velocidade e tamanho da letra. Parece um teleprompter ou uma cola de apresentação.">
+<meta name="claude:search" content="Roteiro de discurso de fim de ano para ler no celular, em letra grande, dividido em blocos com tempo estimado. Conta a história da empresa desde a fundação, com momentos em que colegas antigos são chamados para contar passagens, faz uma pausa para o quiz e termina falando do futuro: a IA, o mercado das marcas chinesas e um brinde. Visual azul e vermelho, com faixa azul no topo. Tem um modo teleprompter que segue a voz de quem fala ou rola sozinho, controle de velocidade e tamanho da letra. Parece um teleprompter ou uma cola de apresentação.">
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#13263a);--ink:light-dark(#252525,#fff);--mut:light-dark(#4e4e4e,#b8c7d8);--pri:light-dark(#244768,#9fc0e0);--cue:light-dark(#eef3f8,#1c3550);--ac:light-dark(#e0392c,#ff7a6e);--hl:light-dark(#fdeeec,#2a3f58);--band:#244768}
@@ -49,6 +49,13 @@ body.tp #tpBar{display:flex;position:fixed;left:0;right:0;bottom:0;gap:8px;justi
 #tpBar #tpPlay{background:#f04538;min-width:110px}
 #tpBar span{color:#d4e0ec;font-size:14px;align-self:center}
 body.tp:before{content:"";position:fixed;left:0;right:0;top:32vh;height:3px;background:#f04538;opacity:.5;pointer-events:none;z-index:4}
+#tpBar #tpVoz{background:#fff;color:#244768}
+#tpBar #tpVoz.on{background:#2fbf71;color:#fff}
+#tpMsg{display:none}
+body.tp #tpMsg{display:block;position:fixed;top:10px;left:50%;transform:translateX(-50%);background:#244768;color:#fff;padding:8px 14px;border-radius:10px;font:600 15px Montserrat,system-ui,sans-serif;z-index:6;max-width:92vw;text-align:center}
+body.tp #tpMsg:empty{display:none}
+body.tp .w.dito{opacity:.45}
+body.tp .w.agora{background:#f04538;color:#fff;border-radius:4px;opacity:1}
 </style>
 </head>
 <body>
@@ -164,7 +171,7 @@ body.tp:before{content:"";position:fixed;left:0;right:0;top:32vh;height:3px;back
 <div class="cue"><b>Chame o brinde.</b> Peça para todos levantarem o copo.</div>
 <p>Então eu proponho um brinde: aos vinte e um anos que trouxeram a gente até aqui, e aos próximos cinco, que vão levar a Sisand ao topo. Obrigado, e boas festas!</p>
 </main>
-<div id="tpBar"><button id="tpPlay">Rolar</button><button id="tpSlow" aria-label="Mais devagar">−</button><span id="tpSpd">vel. 3</span><button id="tpFast" aria-label="Mais rápido">+</button><button id="tpSm" aria-label="Letra menor">A−</button><button id="tpBg" aria-label="Letra maior">A+</button><button id="tpOut">Sair</button></div>
+<div id="tpBar"><button id="tpVoz">Seguir voz</button><button id="tpPlay">Rolar</button><button id="tpSlow" aria-label="Mais devagar">−</button><span id="tpSpd">vel. 3</span><button id="tpFast" aria-label="Mais rápido">+</button><button id="tpSm" aria-label="Letra menor">A−</button><button id="tpBg" aria-label="Letra maior">A+</button><button id="tpOut">Sair</button></div>
 <script>
 {
 let on=false,run=false,spd=3,fs=34,last=0,acc=0,lock=null;
@@ -186,6 +193,90 @@ $('tpBg').onclick=()=>{fs=Math.min(60,fs+4);save();paint()};
 document.querySelector('main').addEventListener('click',()=>{if(on)play(!run)});
 document.addEventListener('keydown',e=>{if(!on)return;if(e.key===' '){e.preventDefault();play(!run)}else if(e.key==='ArrowUp'){spd=Math.min(10,spd+1);save();paint()}else if(e.key==='ArrowDown'){spd=Math.max(1,spd-1);save();paint()}else if(e.key==='Escape')leave()});
 document.addEventListener('visibilitychange',()=>{if(on&&document.visibilityState==='visible')keep()});
+}
+</script>
+<div id="tpMsg" role="status" aria-live="polite"></div>
+<script>
+{
+const $=id=>document.getElementById(id);
+const btn=$('tpVoz'),msg=$('tpMsg');
+let dic=null,words=[],els=[],pos=0,heard='',on=false,msgT=0;
+const say=(t,ms)=>{msg.textContent=t;clearTimeout(msgT);if(ms)msgT=setTimeout(()=>{msg.textContent=''},ms)};
+const norm=t=>t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,' ').trim();
+function wrap(){
+  if(words.length)return;
+  const blocks=document.querySelectorAll('main p, main li');
+  for(const b of blocks){
+    if(b.closest('.cue'))continue;
+    const walker=document.createTreeWalker(b,NodeFilter.SHOW_TEXT);const nodes=[];
+    while(walker.nextNode())nodes.push(walker.currentNode);
+    for(const n of nodes){
+      const parts=n.textContent.split(/(\s+)/);const frag=document.createDocumentFragment();
+      for(const p of parts){
+        if(!p)continue;
+        if(/^\s+$/.test(p)){frag.appendChild(document.createTextNode(p));continue}
+        const k=norm(p);
+        if(!k){frag.appendChild(document.createTextNode(p));continue}
+        for(const sub of k.split(' ')){words.push(sub)}
+        const sp=document.createElement('span');sp.className='w';sp.textContent=p;frag.appendChild(sp);
+        for(const sub of k.split(' '))els.push(sp);
+      }
+      n.parentNode.replaceChild(frag,n);
+    }
+  }
+}
+function nearest(){
+  const line=innerHeight*0.32;let best=0,bd=1e9;
+  for(let i=0;i<els.length;i+=3){const r=els[i].getBoundingClientRect();const d=Math.abs(r.top-line);if(d<bd){bd=d;best=i}}
+  return best;
+}
+function match(){
+  const tail=norm(heard).split(' ').filter(Boolean).slice(-8);
+  if(!tail.length)return;
+  const n=tail.length;let bj=-1,bs=0;
+  const lo=Math.max(0,pos-6),hi=Math.min(words.length-1,pos+90);
+  for(let j=lo;j<=hi;j++){
+    let sc=0;
+    for(let k=0;k<n;k++){const w=words[j-(n-1-k)];if(w&&w===tail[k]&&tail[k].length>1)sc++}
+    if(words[j]===tail[n-1])sc+=0.5;
+    const need=(j-pos>20)?3.5:(n>=3?2:1.5);
+    if(sc>=need&&(sc>bs||(sc===bs&&Math.abs(j-pos)<Math.abs(bj-pos)))){bs=sc;bj=j}
+  }
+  if(bj>=0&&bj+1!==pos)go(bj+1);
+}
+function go(p){
+  const old=els[pos-1];if(old)old.classList.remove('agora');
+  for(let i=Math.min(pos,p);i<Math.max(pos,p);i++)els[i]&&els[i].classList.toggle('dito',i<p);
+  pos=p;const cur=els[pos-1];if(cur){cur.classList.add('agora');
+    const y=cur.getBoundingClientRect().top+scrollY-innerHeight*0.32;
+    window.scrollTo({top:Math.max(0,y),behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}
+}
+function setOn(v){on=v;btn.classList.toggle('on',v);btn.textContent=v?'Ouvindo…':'Seguir voz'}
+const ready=claude.use?claude.use('dictation'):Promise.resolve(null);
+ready.then(d=>{
+  dic=d;
+  if(!d)return;
+  d.onPartial(({text})=>{if(!on)return;const t=heard+' '+text;const keep=heard;heard=t;match();heard=keep});
+  d.onFinal(({text})=>{if(!on)return;heard=(heard+text).split(' ').slice(-40).join(' ');match()});
+  d.onState(({state,reason})=>{
+    if(state==='listening'){setOn(true);say('Ouvindo. O texto acompanha sua fala.',2500)}
+    if(state==='idle'){setOn(false);
+      const m={viewer_stopped:'Microfone desligado.',hidden:'A tela saiu do ar: toque em Seguir voz de novo.',time_limit:'Limite de 60 minutos: toque em Seguir voz de novo.',not_granted:'O microfone não foi liberado.',rate_limited:'Microfone ocupado. Tente de novo em instantes.',upstream_error:'Falha no microfone. Use Rolar.'};
+      if(reason&&m[reason])say(m[reason],5000)}
+  });
+}).catch(()=>{});
+btn.onclick=()=>{
+  if(!dic){say('Seguir voz funciona no Chrome, no Android ou no computador. No iPhone, use Rolar.',6000);ready.then(d=>{if(d)say('Pronto: toque em Seguir voz de novo.',4000)});return}
+  if(dic.active()){dic.stop().catch(()=>{});return}
+  wrap();
+  const p=dic.start({language:'pt-BR'});
+  pos=nearest();heard='';
+  p.catch(e=>{const c=e&&e.code;
+    if(c==='not_granted')say('Você não liberou o microfone. Use Rolar.',6000);
+    else if(c==='unavailable')say('Ditado indisponível neste aparelho. Use Rolar.',6000);
+    else if(c!=='stopped')say('Não consegui abrir o microfone. Tente de novo.',5000)});
+};
+document.getElementById('tpOut').addEventListener('click',()=>{if(dic&&dic.active())dic.stop().catch(()=>{})});
 }
 </script>
 </body>
