@@ -230,16 +230,19 @@ function nearest(){
   for(let i=0;i<els.length;i+=3){const r=els[i].getBoundingClientRect();const d=Math.abs(r.top-line);if(d<bd){bd=d;best=i}}
   return best;
 }
+const STOP=new Set('a o e de da do das dos em no na nos nas um uma uns umas que se eu ele ela eles elas voce voces me te lhe nos isso esse essa este esta aqui ali la com por para pra pro mas nao sim ja foi era ser ter tem e ai entao tambem muito mais menos como quando onde ou ao aos as os sua seu suas seus minha meu nossa nosso gente coisa ne tipo assim'.split(' '));
+const wt=w=>(!w||w.length<2)?0:(STOP.has(w)?0.25:1);
 function match(){
   const tail=norm(heard).split(' ').filter(Boolean).slice(-8);
   if(!tail.length)return;
-  const n=tail.length;let bj=-1,bs=0;
-  const lo=Math.max(0,pos-6),hi=Math.min(words.length-1,pos+90);
+  const n=tail.length,last=tail[n-1];let bj=-1,bs=0;
+  if(wt(last)<1&&n<2)return;
+  const lo=Math.max(0,pos-4),hi=Math.min(words.length-1,pos+40);
   for(let j=lo;j<=hi;j++){
+    if(words[j]!==last)continue;
     let sc=0;
-    for(let k=0;k<n;k++){const w=words[j-(n-1-k)];if(w&&w===tail[k]&&tail[k].length>1)sc++}
-    if(words[j]===tail[n-1])sc+=0.5;
-    const need=(j-pos>20)?3.5:(n>=3?2:1.5);
+    for(let k=0;k<n;k++){const w=words[j-(n-1-k)];if(w&&w===tail[k])sc+=wt(w)}
+    const need=(j-pos>12)?3:2;
     if(sc>=need&&(sc>bs||(sc===bs&&Math.abs(j-pos)<Math.abs(bj-pos)))){bs=sc;bj=j}
   }
   if(bj>=0&&bj+1!==pos)go(bj+1);
