@@ -55,7 +55,7 @@ body.tp:before{content:"";position:fixed;left:0;right:0;top:32vh;height:3px;back
 body.tp #tpMsg{display:block;position:fixed;top:10px;left:50%;transform:translateX(-50%);background:#244768;color:#fff;padding:8px 14px;border-radius:10px;font:600 15px Montserrat,system-ui,sans-serif;z-index:6;max-width:92vw;text-align:center}
 body.tp #tpMsg:empty{display:none}
 body.tp .w.dito{opacity:.45}
-body.tp .w.agora{background:#f04538;color:#fff;border-radius:4px;opacity:1}
+body.tp .w.agora{background:rgba(240,69,56,.28);box-shadow:0 0 0 3px rgba(240,69,56,.28);color:#fff;opacity:1}
 </style>
 </head>
 <body>
@@ -244,12 +244,15 @@ function match(){
   }
   if(bj>=0&&bj+1!==pos)go(bj+1);
 }
+const LEAD=2,SPAN=5;let lit=[];
 function go(p){
-  const old=els[pos-1];if(old)old.classList.remove('agora');
+  for(const e of lit)e.classList.remove('agora');lit=[];
   for(let i=Math.min(pos,p);i<Math.max(pos,p);i++)els[i]&&els[i].classList.toggle('dito',i<p);
-  pos=p;const cur=els[pos-1];if(cur){cur.classList.add('agora');
+  pos=p;
+  for(let i=Math.max(0,pos-1);i<Math.min(els.length,pos-1+SPAN);i++){const e=els[i];if(!lit.includes(e)){e.classList.add('agora');lit.push(e)}}
+  const cur=els[Math.min(els.length-1,pos-1+LEAD)];if(cur){
     const y=cur.getBoundingClientRect().top+scrollY-innerHeight*0.32;
-    window.scrollTo({top:Math.max(0,y),behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}
+    if(Math.abs(y-scrollY)>8)window.scrollTo({top:Math.max(0,y),behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}
 }
 function setOn(v){on=v;btn.classList.toggle('on',v);btn.textContent=v?'Ouvindo…':'Seguir voz'}
 const ready=claude.use?claude.use('dictation'):Promise.resolve(null);
