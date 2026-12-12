@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Teleprompter Sisand</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Teleprompter">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#244768">
+<meta name="claude:search" content="Roteiro de discurso de fim de ano para ler no celular, em letra grande, dividido em blocos com tempo estimado. Conta a história da empresa desde a fundação, com momentos em que colegas antigos são chamados para contar passagens, faz uma pausa para o quiz e termina falando do futuro: a IA, o mercado das marcas chinesas e um brinde. Visual azul e vermelho, com faixa azul no topo. Tem um modo teleprompter que segue a voz de quem fala ou rola sozinho, controle de velocidade e tamanho da letra. Parece um teleprompter ou uma cola de apresentação.">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#13263a);--ink:light-dark(#252525,#fff);--mut:light-dark(#4e4e4e,#b8c7d8);--pri:light-dark(#244768,#9fc0e0);--cue:light-dark(#eef3f8,#1c3550);--ac:light-dark(#e0392c,#ff7a6e);--hl:light-dark(#fdeeec,#2a3f58);--band:#244768}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:19px/1.65 Montserrat,system-ui,sans-serif;overflow-x:clip}
+main{max-width:760px;margin:0 auto;padding:24px max(5vw,16px) 80px}
+header{background:var(--band);color:#fff;padding:28px max(5vw,16px) 24px;border-bottom:6px solid #f04538}
+header div{max-width:760px;margin:0 auto}
+h1{font-size:clamp(30px,6vw,44px);line-height:1.05;margin:0 0 8px;font-weight:800}
+.top{color:#d4e0ec;font-size:15px;margin:0}
+nav{display:flex;gap:8px;overflow-x:auto;padding:6px 0 14px;position:sticky;top:0;background:var(--bg);z-index:1}
+nav a{flex:none;color:var(--pri);text-decoration:none;background:var(--cue);border-radius:99px;padding:8px 14px;font-size:15px;font-weight:600;min-height:40px;display:flex;align-items:center}
+h2{font-size:24px;line-height:1.2;margin:40px 0 4px;color:var(--pri);font-weight:800}
+h2 span{color:var(--ac);font-size:16px;font-weight:600;margin-left:8px}
+p{margin:12px 0}
+.cue{background:var(--cue);border-radius:14px;padding:12px 16px;font-size:16px;color:var(--mut);margin:14px 0}
+.cue{border-left:5px solid var(--pri)}
+.cue b{color:var(--pri)}
+.sug{border-left:5px solid var(--ac);background:var(--hl);border-radius:14px;padding:14px 18px;margin:14px 0}
+.sug small{display:block;color:var(--mut);font-size:14px;margin-bottom:4px}
+ul{padding-left:1.2em}
+.bars div{display:grid;grid-template-columns:5.5em minmax(0,1fr) 4em;align-items:center;gap:10px;margin:8px 0;font-size:17px}
+.bars i{display:block;height:22px;border-radius:6px;background:var(--pri)}
+.bars b{text-align:right}
+html{scroll-padding-top:70px}
+#tpGo{margin-top:16px;background:#f04538;color:#fff;border:0;border-radius:12px;font:600 17px Montserrat,system-ui,sans-serif;min-height:48px;padding:10px 18px;cursor:pointer}
+#tpBar{display:none}
+body.tp{background:#0f1f30;color:#fff}
+body.tp header,body.tp nav{display:none}
+body.tp main{max-width:900px;padding:40vh max(5vw,16px) 70vh;font-size:var(--tpf,34px);line-height:1.45}
+body.tp h2{color:#9fc0e0;font-size:.8em;margin-top:2em}
+body.tp h2 span{font-size:.6em}
+body.tp p,body.tp li{margin:.6em 0}
+body.tp .cue{background:#1c3550;color:#ffd0cb;font-size:.6em;border-left-color:#f04538}
+body.tp .cue b{color:#ff9d94}
+body.tp .sug{background:#1c3550;color:#fff}
+body.tp .sug small{color:#b8c7d8}
+body.tp .bars div{font-size:.6em}
+body.tp #tpBar{display:flex;position:fixed;left:0;right:0;bottom:0;gap:8px;justify-content:center;flex-wrap:wrap;padding:10px max(3vw,10px) calc(10px + env(safe-area-inset-bottom,0px));background:#244768;border-top:4px solid #f04538;z-index:5}
+#tpBar button{background:#1a3654;color:#fff;border:0;border-radius:12px;font:600 17px Montserrat,system-ui,sans-serif;min-height:48px;min-width:52px;padding:8px 14px}
+#tpBar #tpPlay{background:#f04538;min-width:110px}
+#tpBar span{color:#d4e0ec;font-size:14px;align-self:center}
+body.tp:before{content:"";position:fixed;left:0;right:0;top:32vh;height:3px;background:#f04538;opacity:.5;pointer-events:none;z-index:4}
+#tpBar #tpVoz{background:#fff;color:#244768}
+#tpBar #tpVoz.on{background:#2fbf71;color:#fff}
+#tpMsg{display:none}
+body.tp #tpMsg{display:block;position:fixed;top:10px;left:50%;transform:translateX(-50%);background:#244768;color:#fff;padding:8px 14px;border-radius:10px;font:600 15px Montserrat,system-ui,sans-serif;z-index:6;max-width:92vw;text-align:center}
+body.tp #tpMsg:empty{display:none}
+body.tp .w.dito{opacity:.45}
+body.tp .w.agora{background:rgba(240,69,56,.28);box-shadow:0 0 0 3px rgba(240,69,56,.28);color:#fff;opacity:1}
+</style>
+</head>
+<body>
+<header><div><h1>Discurso de fim de ano</h1>
+<p class="top">Confraternização Sisand · 12/12/2026 · Parte 1 antes do quiz (cerca de 12 min) · Parte 2 depois do quiz (cerca de 6 min)</p><button id="tpGo">Modo teleprompter</button></div></header>
+<main>
+<nav><a href="#abertura">Abertura</a><a href="#antes">Antes de 2005</a><a href="#andre">O sócio</a><a href="#congelador">O congelador</a><a href="#estrada">A estrada</a><a href="#um-a-um">Um a um</a><a href="#veteranos">Tozetto e Jordan</a><a href="#move">O que nos move</a><a href="#fim">Chamar o quiz</a><a href="#futuro">Parte 2: futuro</a><a href="#ia">A IA</a><a href="#vision">O Vision</a><a href="#mercado">Chinesas</a><a href="#oportunidades">Oportunidades</a><a href="#final">Fechamento</a></nav>
+
+<h2 id="abertura">Abertura <span>1 min</span></h2>
+<p>Bom dia, pessoal. Antes do quiz, quero roubar uns minutinhos de vocês.</p>
+<div class="cue"><b>Pergunte à sala:</b> “Levanta a mão quem está na Sisand há menos de dois anos… Agora quem tem mais de cinco… mais de dez… e mais de quinze?” Espere as mãos baixarem.</div>
+<p>Muita gente aqui conhece a Sisand de hoje. Mas pouca gente sabe como ela começou. E hoje eu quero contar um pouco disso, com a ajuda de quem estava lá.</p>
+
+<h2 id="antes">Antes de 2005 <span>1 min</span></h2>
+<p>Antes da Sisand eu já vivia esse mercado. Fui programador, trabalhei com implantação, gerenciei a concessionária Honda e representei a Certtus, uma empresa de software do setor automotivo.</p>
+<p>E o que eu via ali me incomodava. As empresas que eu representava não atendiam bem o cliente, e o produto não era bom. O mercado tinha carência das duas coisas: de um sistema bem feito e de um atendimento de verdade.</p>
+<p>Eu sempre tive o desejo de ter o meu próprio produto, a minha própria empresa. E pensei: dá para fazer diferente.</p>
+
+<h2 id="andre">O sócio <span>1 min</span></h2>
+<p>Só que ninguém faz isso sozinho. Eu precisava de um sócio.</p>
+<p>Fui primeiro no Laurinho. Não deu certo. Depois no Ronald. Também não. O André foi o terceiro da fila.</p>
+<p>E foi o que deu certo. Então fica a lição: às vezes o terceiro é o certo.</p>
+
+<h2 id="congelador">O notebook no congelador <span>1 min</span></h2>
+<p>A gente começou sem investimento nenhum. Cada um entrou com o que tinha.</p>
+<p>O André tinha um notebook já velhinho. O sistema foi crescendo, a compilação foi ficando pesada, e o notebook esquentava e desligava no meio.</p>
+<p>A solução? O André colocava o notebook no congelador para ele aguentar compilar.</p>
+<div class="cue"><b>Pausa para a risada.</b> Se o André estiver presente, aponte para ele: “É verdade ou não é, André?”</div>
+<p>Hoje a gente fala de nuvem e de inteligência artificial. Mas a Sisand começou num congelador.</p>
+
+<h2 id="estrada">A estrada <span>2 min</span></h2>
+<p>Antes de a Sisand nascer oficialmente, em 2005, a gente já estava desenvolvendo.</p>
+<p>Por mais de seis meses eu vim de Guarapuava para cá toda semana, para construir o sistema junto com o André, dentro da Cabral. Eu fazia faculdade, era casado, já tinha filho.</p>
+<p>E depois que a empresa nasceu, continuei viajando por muitos anos. Vinha, implantava sozinho, voltava. A família ficou em Guarapuava, cuidando das crianças.</p>
+<p>Muita gente perguntava: por que fazer isso? Onde você quer chegar? E a resposta era sempre a mesma: eu acreditava que dava para construir um sistema bom e atender o cliente do jeito certo.</p>
+<div class="cue"><b>Agradeça à família.</b> Olhe para a família, se estiver presente: “Esse sacrifício não foi só meu, foi de vocês também. Obrigado.”</div>
+
+<h2 id="um-a-um">Um cliente de cada vez <span>1 min</span></h2>
+<p>O primeiro cliente foi a Cabral. Depois vieram a Motonda e a Hobby, que hoje já fecharam. Depois a Motopark, a Lobo Motos…</p>
+<p>Foi um a um, por muito tempo. Um crescimento demorado, sem investimento, começando do zero. Foi difícil.</p>
+<p>E quem viu isso de perto ainda está aqui com a gente.</p>
+
+<h2 id="veteranos">Tozetto e Jordan <span>4 min</span></h2>
+<p>O Tozetto chegou cerca de um ano depois do começo. O Jordan, uns dois ou três anos depois. São quase 20 anos de Sisand cada um. Quero chamar os dois aqui.</p>
+<div class="cue"><b>Combine antes com os dois.</b> No máximo 2 minutos cada. Se alguém travar, ajude: “Conta aquela do…”</div>
+<p><b>Para o Tozetto:</b> “Como era a Sisand quando você entrou?” E depois: “Qual a história mais engraçada que você lembra desses anos?”</p>
+<p><b>Para o Jordan:</b> “Qual foi o momento mais difícil que você viveu aqui?” E depois: “O que mudou e o que continua igual desde aquela época?”</p>
+<p>Puxe os aplausos: “Uma salva de palmas para quem segurou isso junto com a gente desde o começo.”</p>
+
+<h2 id="move">O que nos move <span>2 min</span></h2>
+<p>De 2005 para cá são 21 anos. Muita coisa mudou: o tamanho, a tecnologia, os clientes. Mas o motivo que me fez começar é o mesmo, e é isso que eu quero que mova cada um de vocês.</p>
+<div class="sug"><small>Texto oficial do site (sisand.com.br/quem-somos), dito de forma mais falada.</small>
+<p><b>Missão:</b> descomplicar e automatizar o dia a dia das concessionárias com tecnologia eficiente e inovadora. Foi exatamente isso que me fez começar: o mercado não tinha um sistema bom, nem quem atendesse bem.</p>
+<p><b>Visão:</b> ser o principal fornecedor de software de gestão para concessionárias do Brasil. Começamos com a Cabral. Hoje atendemos concessionárias no país inteiro, e a meta continua de pé.</p>
+<p><b>Valores:</b></p>
+<ul>
+<li><b>Sinergia:</b> ninguém faz isso sozinho. A Sisand nasceu com cada um entrando com o que tinha, até um notebook velho.</li>
+<li><b>Inovação:</b> do notebook no congelador à inteligência artificial. A gente nunca parou de buscar o mais novo.</li>
+<li><b>Franqueza:</b> transparência e lealdade, com o cliente e entre nós. É isso que faz alguém ficar 20 anos.</li>
+<li><b>Proatividade:</b> estar à frente do que o cliente precisa. Como nos anos em que eu vinha de Guarapuava e implantava sozinho, porque alguém tinha que fazer.</li>
+</ul></div>
+<p>É isso que faz a gente querer ser melhor e diferente, e não só mais um sistema.</p>
+
+<h2 id="fim">Chamar o quiz <span>1 min</span></h2>
+<p>A história da Sisand não é minha. É de cada um que está aqui, de quem chegou há vinte anos e de quem chegou ontem.</p>
+<p>Obrigado por este ano, obrigado por acreditarem.</p>
+<p>E agora vamos ver quem prestou atenção em 2026…</p>
+<div class="cue"><b>Abra o quiz no telão</b> e chame os dois times. Os pontos sobre o futuro ficam para depois do quiz, porque falam do DMS agêntico e do WhatsApp, que são respostas do jogo.</div>
+
+<h2 id="futuro">Parte 2: o futuro <span>1 min</span></h2>
+<div class="cue"><b>Depois do anúncio do time vencedor.</b> Parabenize os dois times e retome.</div>
+<p>Eu contei de onde a gente veio. Agora quero falar de para onde a gente vai.</p>
+<p>Nos próximos quatro, cinco anos, eu quero transformar a Sisand numa das maiores empresas do nosso mercado. E para isso eu conto com cada um de vocês, do jeito que vocês fizeram até aqui.</p>
+
+<h2 id="ia">A IA iguala o jogo <span>1 min</span></h2>
+<p>Por muito tempo, ganhava quem tinha mais dinheiro e mais gente. A gente nunca teve isso. A gente começou com um notebook no congelador.</p>
+<p>A inteligência artificial muda essa regra. O investimento agora é em IA, e quem usa bem compete de igual para igual com os grandes. Isso não é teoria: é o que a gente já está fazendo e mostrando este ano.</p>
+<p>A Sisand sempre fez muito com pouco. A IA é a ferramenta perfeita para quem é assim.</p>
+
+<h2 id="vision">O Vision que vem aí <span>1 min</span></h2>
+<p>O nosso foco agora é trazer para dentro do Vision o que a gente deixou o mercado fazer no nosso lugar: o CRM, as ferramentas de WhatsApp.</p>
+<p>E fazer do Vision o primeiro DMS agêntico do Brasil: agentes trabalhando dentro do sistema, fazendo o trabalho e prestando contas do que fizeram.</p>
+
+<h2 id="mercado">O mercado virou <span>2 min</span></h2>
+<p>E o mercado está mudando muito rápido. Olhem esses números.</p>
+<div class="sug"><small>Panorama até novembro de 2026, segundo a Fenabrave e a imprensa do setor. Números arredondados.</small>
+<p><b>Fatia das marcas chinesas nos emplacamentos de carros:</b></p>
+<div class="bars">
+<div><span>Jan/2026</span><i style="width:55.6%"></i><b>13,9%</b></div>
+<div><span>Out/2026</span><i style="width:91.2%"></i><b>22,8%</b></div>
+</div>
+<ul>
+<li>Hoje, <b>1 em cada 5 carros</b> vendidos no Brasil é de marca chinesa.</li>
+<li>Já são cerca de <b>15 marcas chinesas</b> operando no país, e <b>9 das 21 marcas</b> mais vendidas em novembro são chinesas.</li>
+<li>A <b>BYD</b> praticamente dobrou de tamanho: foi de cerca de 4% para 8% do mercado no acumulado do ano, e em novembro foi a <b>4ª marca</b> que mais vendeu.</li>
+<li>BYD, GWM e Caoa Chery já fabricam aqui. Leapmotor e GAC estão começando.</li>
+<li>E as lojas acompanham: já são cerca de <b>1.360 concessionárias de marcas chinesas</b>, <b>1 em cada 6</b> do Brasil. Só a BYD foi de 180 para 233 lojas e quer chegar a 300. A Leapmotor saiu de 34 para mais de 90.</li>
+<li>Nas motos, a <b>Shineray</b> é a 3ª marca do Brasil, com cerca de 130 mil motos de janeiro a novembro, 10% a mais que em 2025.</li>
+</ul></div>
+<p>E o número de concessionárias no Brasil não para de crescer: eram 7.286 em 2020 e hoje são 8.625, segundo a Fenabrave. São mais de 1.300 lojas novas em cinco anos.</p>
+<p>Cada marca nova que chega precisa de concessionária. E cada concessionária nova precisa de um sistema de gestão. Essa é a nossa oportunidade, mas a gente tem que correr e ser esperto.</p>
+
+<h2 id="oportunidades">As oportunidades de 2027 <span>1 min</span></h2>
+<ul>
+<li><b>Homologações:</b> no ano que vem a gente vai lutar para homologar o Vision nas novas marcas, principalmente de carros.</li>
+<li><b>Motos:</b> a Yamaha já é realidade, com a Shineray a gente já está atuando, e nas novas marcas de motos que abrirem a gente tem que estar presente e forte.</li>
+<li><b>Electrolux:</b> avançou bem. Fiquei sabendo ontem que vão abrir mais 9 pontos, passando de 12 para 21 lojas, e ainda tem as 500 assistências técnicas parceiras deles, que eles querem muito trazer para o Vision. É uma grande oportunidade de crescer junto.</li>
+</ul>
+
+<h2 id="final">Fechamento <span>1 min</span></h2>
+<p>A Sisand tem um grande passado e um grande futuro. Tem um propósito, e tem uma história que ainda está sendo escrita, por cada um de vocês.</p>
+<p>Lá atrás a gente não tinha nem computador que aguentasse. Hoje a gente tem gente, produto e a ferramenta certa na hora certa.</p>
+<div class="cue"><b>Chame o brinde.</b> Peça para todos levantarem o copo.</div>
+<p>Então eu proponho um brinde: aos vinte e um anos que trouxeram a gente até aqui, e aos próximos cinco, que vão levar a Sisand ao topo. Obrigado, e boas festas!</p>
+</main>
+<div id="tpBar"><button id="tpVoz">Seguir voz</button><button id="tpAtras" aria-label="Faixa mais para trás">◀</button><button id="tpFrente" aria-label="Faixa mais para frente">▶</button><button id="tpPlay">Rolar</button><button id="tpSlow" aria-label="Mais devagar">−</button><span id="tpSpd">vel. 3</span><button id="tpFast" aria-label="Mais rápido">+</button><button id="tpSm" aria-label="Letra menor">A−</button><button id="tpBg" aria-label="Letra maior">A+</button><button id="tpOut">Sair</button></div>
+<script>
+{
+let on=false,run=false,spd=3,fs=34,last=0,acc=0,lock=null;
+try{const v=JSON.parse(localStorage.getItem('tpCfg')||'{}');spd=v.spd||3;fs=v.fs||34}catch(e){}
+const $=id=>document.getElementById(id),B=document.body;
+const save=()=>{try{localStorage.setItem('tpCfg',JSON.stringify({spd,fs}))}catch(e){}};
+const paint=()=>{$('tpPlay').textContent=run?'Pausar':'Rolar';$('tpSpd').textContent='vel. '+spd;B.style.setProperty('--tpf',fs+'px')};
+async function keep(){try{lock=await navigator.wakeLock?.request('screen')}catch(e){}}
+function step(t){if(!run)return;if(last){acc+=(t-last)*spd*0.012;const n=Math.floor(acc);if(n){window.scrollBy(0,n);acc-=n}}last=t;requestAnimationFrame(step)}
+function play(v){run=v;last=0;paint();if(run)requestAnimationFrame(step)}
+function enter(){on=true;B.classList.add('tp');paint();keep();window.scrollTo(0,0);try{document.documentElement.requestFullscreen?.().catch(()=>{})}catch(e){}}
+function leave(){on=false;play(false);B.classList.remove('tp');try{lock?.release()}catch(e){};try{document.fullscreenElement&&document.exitFullscreen()}catch(e){}}
+$('tpGo').onclick=enter;$('tpOut').onclick=leave;
+$('tpPlay').onclick=()=>play(!run);
+$('tpSlow').onclick=()=>{spd=Math.max(1,spd-1);save();paint()};
+$('tpFast').onclick=()=>{spd=Math.min(10,spd+1);save();paint()};
+$('tpSm').onclick=()=>{fs=Math.max(22,fs-4);save();paint()};
+$('tpBg').onclick=()=>{fs=Math.min(60,fs+4);save();paint()};
+document.querySelector('main').addEventListener('click',()=>{if(on)play(!run)});
+document.addEventListener('keydown',e=>{if(!on)return;if(e.key===' '){e.preventDefault();play(!run)}else if(e.key==='ArrowUp'){spd=Math.min(10,spd+1);save();paint()}else if(e.key==='ArrowDown'){spd=Math.max(1,spd-1);save();paint()}else if(e.key==='Escape')leave()});
+document.addEventListener('visibilitychange',()=>{if(on&&document.visibilityState==='visible')keep()});
+}
+</script>
+<div id="tpMsg" role="status" aria-live="polite"></div>
+<script>
+{
+const $=id=>document.getElementById(id);
+const btn=$('tpVoz'),msg=$('tpMsg');
+let dic=null,words=[],els=[],pos=0,heard='',on=false,msgT=0;
+const say=(t,ms)=>{msg.textContent=t;clearTimeout(msgT);if(ms)msgT=setTimeout(()=>{msg.textContent=''},ms)};
+const norm=t=>t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,' ').trim();
+function wrap(){
+  if(words.length)return;
+  const blocks=document.querySelectorAll('main p, main li');
+  for(const b of blocks){
+    if(b.closest('.cue'))continue;
+    const walker=document.createTreeWalker(b,NodeFilter.SHOW_TEXT);const nodes=[];
+    while(walker.nextNode())nodes.push(walker.currentNode);
+    for(const n of nodes){
+      const parts=n.textContent.split(/(\s+)/);const frag=document.createDocumentFragment();
+      for(const p of parts){
+        if(!p)continue;
+        if(/^\s+$/.test(p)){frag.appendChild(document.createTextNode(p));continue}
+        const k=norm(p);
+        if(!k){frag.appendChild(document.createTextNode(p));continue}
+        for(const sub of k.split(' ')){words.push(sub)}
+        const sp=document.createElement('span');sp.className='w';sp.textContent=p;frag.appendChild(sp);
+        for(const sub of k.split(' '))els.push(sp);
+      }
+      n.parentNode.replaceChild(frag,n);
+    }
+  }
+}
+function nearest(){
+  const line=innerHeight*0.32;let best=0,bd=1e9;
+  for(let i=0;i<els.length;i+=3){const r=els[i].getBoundingClientRect();const d=Math.abs(r.top-line);if(d<bd){bd=d;best=i}}
+  return best;
+}
+const STOP=new Set('a o e de da do das dos em no na nos nas um uma uns umas que se eu ele ela eles elas voce voces me te lhe nos isso esse essa este esta aqui ali la com por para pra pro mas nao sim ja foi era ser ter tem e ai entao tambem muito mais menos como quando onde ou ao aos as os sua seu suas seus minha meu nossa nosso gente coisa ne tipo assim'.split(' '));
+const wt=w=>(!w||w.length<2)?0:(STOP.has(w)?0.25:1);
+function match(){
+  const tail=norm(heard).split(' ').filter(Boolean).slice(-8);
+  if(!tail.length)return;
+  const n=tail.length,last=tail[n-1];let bj=-1,bs=0;
+  if(wt(last)<1&&n<2)return;
+  const lo=Math.max(0,pos-4),hi=Math.min(words.length-1,pos+40);
+  for(let j=lo;j<=hi;j++){
+    if(words[j]!==last)continue;
+    let sc=0;
+    for(let k=0;k<n;k++){const w=words[j-(n-1-k)];if(w&&w===tail[k])sc+=wt(w)}
+    const need=(j-pos>12)?3:2;
+    if(sc>=need&&(sc>bs||(sc===bs&&Math.abs(j-pos)<Math.abs(bj-pos)))){bs=sc;bj=j}
+  }
+  if(bj>=0&&bj+1!==pos)go(bj+1);
+}
+const SPAN=3;let lit=[],OFF=-2;try{OFF=+(localStorage.getItem('tpOff')??-2)}catch(e){}
+function shift(d){OFF=Math.max(-6,Math.min(3,OFF+d));try{localStorage.setItem('tpOff',OFF)}catch(e){};say('Faixa '+(OFF>=-2?'+':'')+(OFF+2),1200);const p=pos;pos=p;repaint()}
+function repaint(){for(const e of lit)e.classList.remove('agora');lit=[];const a=Math.max(0,pos+OFF);for(let i=a;i<Math.min(els.length,a+SPAN);i++){const e=els[i];if(!lit.includes(e)){e.classList.add('agora');lit.push(e)}}const cur=els[Math.min(els.length-1,Math.max(0,a+1))];if(cur){const y=cur.getBoundingClientRect().top+scrollY-innerHeight*0.32;if(Math.abs(y-scrollY)>8)window.scrollTo({top:Math.max(0,y),behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}}
+function go(p){
+  for(let i=Math.min(pos,p);i<Math.max(pos,p);i++)els[i]&&els[i].classList.toggle('dito',i<p);
+  pos=p;repaint();
+}
+function setOn(v){on=v;btn.classList.toggle('on',v);btn.textContent=v?'Ouvindo…':'Seguir voz'}
+function webDictation(){
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR)return null;
+  let rec=null,want=false,state='idle',hp=[],hf=[],hs=[];
+  const emit=(a,v)=>a.forEach(f=>{try{f(v)}catch(e){}});
+  const set=(st,reason)=>{state=st;emit(hs,reason?{state:st,reason}:{state:st})};
+  function make(){
+    rec=new SR();rec.lang='pt-BR';rec.continuous=true;rec.interimResults=true;
+    rec.onresult=ev=>{let part='';for(let i=ev.resultIndex;i<ev.results.length;i++){const r=ev.results[i];if(r.isFinal)emit(hf,{text:' '+r[0].transcript.trim()});else part+=r[0].transcript}emit(hp,{text:part.trim()})};
+    rec.onerror=ev=>{if(ev.error==='not-allowed'||ev.error==='service-not-allowed'){want=false;set('idle','not_granted')}};
+    rec.onend=()=>{if(want){try{rec.start()}catch(e){setTimeout(()=>{try{want&&rec.start()}catch(e){}},300)}}else if(state!=='idle')set('idle','stopped')};
+    rec.onstart=()=>{if(state!=='listening')set('listening')};
+  }
+  return{
+    start(){want=true;if(!rec)make();set('starting');try{rec.start()}catch(e){}return Promise.resolve()},
+    stop(){want=false;try{rec&&rec.stop()}catch(e){}return Promise.resolve()},
+    active(){return state!=='idle'},
+    onPartial(f){hp.push(f)},onFinal(f){hf.push(f)},onState(f){hs.push(f)}
+  };
+}
+const ready=Promise.resolve(webDictation());
+ready.then(d=>{
+  dic=d;
+  if(!d)return;
+  d.onPartial(({text})=>{if(!on)return;const t=heard+' '+text;const keep=heard;heard=t;match();heard=keep});
+  d.onFinal(({text})=>{if(!on)return;heard=(heard+text).split(' ').slice(-40).join(' ');match()});
+  d.onState(({state,reason})=>{
+    if(state==='listening'){setOn(true);say('Ouvindo. O texto acompanha sua fala.',2500)}
+    if(state==='idle'){setOn(false);
+      const m={viewer_stopped:'Microfone desligado.',hidden:'A tela saiu do ar: toque em Seguir voz de novo.',time_limit:'Limite de 60 minutos: toque em Seguir voz de novo.',not_granted:'O microfone não foi liberado.',rate_limited:'Microfone ocupado. Tente de novo em instantes.',upstream_error:'Falha no microfone. Use Rolar.'};
+      if(reason&&m[reason])say(m[reason],5000)}
+  });
+}).catch(()=>{});
+btn.onclick=()=>{
+  if(!dic){say('Este navegador não reconhece voz. Abra no Safari.',6000);ready.then(d=>{if(d)say('Pronto: toque em Seguir voz de novo.',4000)});return}
+  if(dic.active()){dic.stop().catch(()=>{});return}
+  wrap();
+  const p=dic.start({language:'pt-BR'});
+  pos=nearest();heard='';
+  p.catch(e=>{const c=e&&e.code;
+    if(c==='not_granted')say('Você não liberou o microfone. Use Rolar.',6000);
+    else if(c==='unavailable')say('Ditado indisponível neste aparelho. Use Rolar.',6000);
+    else if(c!=='stopped')say('Não consegui abrir o microfone. Tente de novo.',5000)});
+};
+$('tpAtras').onclick=()=>shift(-1);$('tpFrente').onclick=()=>shift(1);
+document.getElementById('tpOut').addEventListener('click',()=>{if(dic&&dic.active())dic.stop().catch(()=>{})});
+}
+</script>
+</body>
+</html>
