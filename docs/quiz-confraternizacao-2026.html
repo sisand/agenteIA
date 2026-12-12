@@ -97,7 +97,7 @@ const R=[
  {q:'Que nova marca de carros queremos atender com a Dimasa?',o:['Fiat','Toyota','Hyundai','Volkswagen'],c:3},
  {q:'Quantos cupons de revisão nossos clientes enviam por mês, aproximadamente?',o:['22.500','8.000','2.500','60.000'],c:0,n:'Cerca de 22.520 cupons por mês.'},
  {q:'Qual cliente emitiu a primeira nota fiscal pelo novo motor fiscal, em 13 de outubro?',o:['Grupo Líder','Potiguar','VIMASE','Cabral'],c:2,n:'Uma NF-e às 21:08, em 11,9 segundos.'},
- {q:'Quantas notas o motor fiscal autorizou entre 13/10 e 07/12?',o:['5 mil','18 mil','120 mil','54 mil'],c:3,n:'53.754 notas, em 171 empresas de 57 clientes. O Grupo Líder lidera, com 6.431.'},
+ {q:'Quantas notas o motor fiscal autorizou entre 13/10 e 07/12?',o:['5 mil','18 mil','120 mil','54 mil'],c:3,n:'53.754 notas. Quem mais emitiu foi o Grupo Líder, com 6.431.'},
  {q:'O Vision Assina entrou no lugar de qual serviço, que cancelou o atendimento em outubro?',o:['ViaNuvem','DocuSign','Clicksign','D4Sign'],c:0,n:'17.024 arquivos importados, nenhum com diferença.'},
  {q:'Em agosto, o cliente mais desatualizado estava havia quantos dias sem atualizar o Vision?',o:['90','640','300','1.200'],c:1,n:'Eram 85 clientes com 9 versões diferentes em campo.'},
  {t:'round',title:'Rodada 4',sub:'IA na prática'},
@@ -105,9 +105,9 @@ const R=[
  {q:'Na bateria de testes, quantas conversas simuladas o agente de agendamento acertou?',o:['150 de 216','214 de 216','200 de 216','216 de 216'],c:1},
  {q:'Cada pergunta ao chat de agentes custava R$ 1,33 em junho. Quanto passou a custar em agosto?',o:['R$ 0,90','R$ 0,50','R$ 1,10','R$ 0,15'],c:3},
  {q:'De cada 10 chamados que o cliente abre, quantos viram card?',o:['3','1','6','9'],c:0},
- {q:'Em 30 dias, entre julho e agosto, foram 2.150 alterações de código. Quantas saíram de sessões com a IA?',o:['Cerca de 200','Cerca de 700','Cerca de 1.100','Cerca de 1.600'],c:3,n:'1.628, ou 3 em cada 4.'},
+ {q:'O Agente de Caixa leu quantas transações bancárias da Potiguar para fazer a conciliação?',o:['Cerca de 600','Cerca de 6 mil','Cerca de 20 mil','Cerca de 63 mil'],c:3,n:'62.858 transações de 16 contas bancárias, e 2.067 vínculos de conciliação feitos pelo agente em 12 dias.'},
  {t:'round',title:'Pergunta final',sub:'Valendo o dobro',x2:1},
- {q:'Quantas motos novas nossos clientes vendem por mês, em média?',tk:1,c:2,x2:1,lbl:'Preencha a média de motos novas vendidas por mês pelos clientes (só o apresentador vê esta caixa)'},
+ {q:'Até 7 de dezembro, quantas empresas já tinham emitido nota pelo novo motor fiscal?',o:['57','85','171','310'],c:2,x2:1,n:'171 empresas, de 57 clientes. Só a semana de 30/11 teve 26.024 notas.'},
  {t:'end'}
 ];
 const QN=R.filter(r=>r.q).length;
