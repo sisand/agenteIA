@@ -6,17 +6,17 @@
 <title>Quiz Sisand 2026</title>
 <meta name="claude:search" content="Quiz de fim de ano em dois times para projetar no telão, com perguntas de múltipla escolha sobre os marcos do ano. O apresentador revela a resposta, dá o ponto ao time que acertou e o placar fica sempre visível no topo. Tem cronômetro, rodadas, pergunta final valendo o dobro e tela de vencedor. Lembra um game show de TV ou um Kahoot apresentado.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#1b1446;--panel:#261d5e;--line:#3a2f80;--ink:#fff;--mut:#b9b3e6;--a:#ff6b4a;--b:#39c6f0;--ok:#f5e663;--okInk:#1b1446}
+:root{color-scheme:dark;--bg:#244768;--panel:#2d5680;--line:#3d6a96;--ink:#fff;--mut:#c9d8e8;--a:#f04538;--b:#6cb8f5;--ok:#ffffff;--okInk:#244768}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%;margin:0}
-body{background:var(--bg);color:var(--ink);font:17px/1.4 Outfit,system-ui,sans-serif;overflow-x:clip;display:flex;flex-direction:column}
+body{background:var(--bg);color:var(--ink);font:17px/1.4 Montserrat,system-ui,sans-serif;overflow-x:clip;display:flex;flex-direction:column}
 button,input,select{font:inherit;color:inherit}
 button{cursor:pointer;border:0;border-radius:14px;min-height:44px;padding:8px 18px;background:var(--panel);font-weight:600}
 button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--ok);outline-offset:2px}
-input,select{background:#120d33;border:2px solid var(--line);border-radius:12px;padding:10px 14px;font-size:17px;min-height:48px;width:100%}
-header{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:12px;padding:12px max(3vw,16px);background:#130e36}
+input,select{background:#16314f;border:2px solid var(--line);border-radius:12px;padding:10px 14px;font-size:17px;min-height:48px;width:100%}
+header{border-bottom:5px solid #f04538;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:12px;padding:12px max(3vw,16px);background:#1a3654}
 .team{display:flex;align-items:center;gap:12px}
 .team.r{flex-direction:row-reverse;text-align:right}
 .team .nm{font-weight:600;font-size:clamp(15px,2vw,22px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -32,15 +32,15 @@ main{flex:1;overflow:auto;min-height:0;display:flex;flex-direction:column;paddin
 .tag.x2{background:var(--ok);color:var(--okInk)}
 .opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(10px,1.6vw,20px);flex:1;align-content:start}
 .opt{display:flex;align-items:center;gap:16px;text-align:left;padding:clamp(14px,2vw,26px);border:3px solid var(--line);background:var(--panel);border-radius:20px;font-size:clamp(19px,2.6vw,34px);font-weight:600;min-height:clamp(70px,11vh,130px);transition:opacity .3s,transform .3s}
-.opt i{font-style:normal;flex:none;width:1.7em;height:1.7em;display:grid;place-items:center;border-radius:12px;background:#120d33;font-weight:800;font-size:.85em}
+.opt i{font-style:normal;flex:none;width:1.7em;height:1.7em;display:grid;place-items:center;border-radius:12px;background:#16314f;font-weight:800;font-size:.85em}
 .shown .opt{opacity:.35}
 .shown .opt.ok{opacity:1;background:var(--ok);border-color:var(--ok);color:var(--okInk);transform:scale(1.02)}
 .shown .opt.ok i{background:var(--okInk);color:var(--ok)}
-.note{background:#120d33;border-left:6px solid var(--ok);border-radius:12px;padding:12px 18px;color:var(--mut);font-size:clamp(16px,1.8vw,22px)}
-.timer{height:12px;background:#120d33;border-radius:99px;overflow:hidden}
+.note{background:#16314f;border-left:6px solid var(--ok);border-radius:12px;padding:12px 18px;color:var(--mut);font-size:clamp(16px,1.8vw,22px)}
+.timer{height:12px;background:#16314f;border-radius:99px;overflow:hidden}
 .timer div{height:100%;background:var(--ok);width:100%;transition:width 1s linear}
 .timer.low div{background:var(--a)}
-.ctl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:12px max(3vw,16px);background:#130e36}
+.ctl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:12px max(3vw,16px);background:#1a3654}
 .ctl .g{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .pri{background:var(--ok);color:var(--okInk)}
 .pa{background:var(--a);color:var(--bg)}.pb{background:var(--b);color:var(--bg)}
@@ -53,7 +53,7 @@ main{flex:1;overflow:auto;min-height:0;display:flex;flex-direction:column;paddin
 .setup{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;max-width:900px}
 .setup label{display:flex;flex-direction:column;gap:6px;font-weight:600;color:var(--mut);font-size:15px}
 .setup .w{grid-column:1/-1}
-.fill{display:flex;gap:10px;flex-wrap:wrap;align-items:end;background:#120d33;border:2px dashed var(--ok);border-radius:16px;padding:14px 18px}
+.fill{display:flex;gap:10px;flex-wrap:wrap;align-items:end;background:#16314f;border:2px dashed var(--ok);border-radius:16px;padding:14px 18px}
 .fill label{flex:1 1 260px;display:flex;flex-direction:column;gap:6px;color:var(--mut);font-size:15px;font-weight:600}
 .conf{position:fixed;inset:0;pointer-events:none;z-index:-1;opacity:.55}
 .win{color:var(--ok)}
@@ -217,7 +217,7 @@ document.addEventListener('keydown',e=>{
   else if(e.key==='f'||e.key==='F')fs();
   else if(r&&r.q&&S.shown[S.i]&&(e.key==='1'||e.key==='2'))award(e.key==='1'?'A':'B');
 });
-const COLS=['#ff6b4a','#39c6f0','#f5e663','#ffffff'];
+const COLS=['#f04538','#6cb8f5','#ffffff','#9fc0e0'];
 const bits=Array.from({length:70},(_,k)=>({x:Math.random(),y:Math.random(),r:Math.random()*360,c:COLS[k%4],w:6+Math.random()*10}));
 function conf(on){
   const s=$('conf');
