@@ -80,7 +80,7 @@ const R=[
  {q:'Quantas concessionárias responderam à pesquisa sobre os agentes?',o:['12','31','58','104'],c:1},
  {q:'Qual foi a nota média da pesquisa?',o:['4,2','5,0','3,9','4,8'],c:3},
  {q:'Qual agente os clientes pediram em primeiro lugar?',o:['Vendas','Estoque','Financeiro','Contábil'],c:2},
- {q:'Quantos tickets o suporte atendeu, em média, por mês de janeiro a novembro de 2026?',tk:1,c:2},
+ {q:'Quantos tickets o suporte atendeu, em média, por mês de janeiro a novembro de 2026?',o:['800','1.500','2.500','5.100'],c:2,n:'Foram 28.003 tickets abertos no Movidesk de janeiro a novembro: em média 2.546 por mês, cerca de 120 por dia útil.'},
  {q:'Qual o nome da diretriz interna sobre adoção de IA?',o:['“A Chave Vira Aqui”','“IA Para Todos”','“Sisand 2.0”','“Modo Turbo”'],c:0},
  {t:'round',title:'Rodada 2',sub:'Bastidores técnicos'},
  {q:'Qual foi a primeira tela a sair do Delphi?',o:['Ordem de Serviço','Cadastro de Clientes','Nota Fiscal de Entrada','Pedido de Venda'],c:2},
@@ -168,13 +168,11 @@ function render(){
     <div class="setup">
       <label>Nome do time 1<input id="fA" value="${esc(S.nA)}" autocomplete="off"></label>
       <label>Nome do time 2<input id="fB" value="${esc(S.nB)}" autocomplete="off"></label>
-      <label>Média de tickets por mês, jan–nov 2026 (pergunta 7)<input id="fT" inputmode="numeric" placeholder="Ex.: 1200" value="${esc(S.tk)}"></label>
       <label>Tempo por pergunta<select id="fS">${[20,30,45,60,90].map(v=>`<option value="${v}"${v==S.secs?' selected':''}>${v} segundos</option>`).join('')}</select></label>
     </div></div>`;
     c.innerHTML=`<div class="g"><button id="reset">Zerar placar</button></div><div class="g"><span class="keys">Setas: navegar · Espaço: revelar · T: cronômetro · F: tela cheia</span><button id="fs">Tela cheia</button><button class="pri" id="next">Começar</button></div>`;
     $('fA').oninput=e=>{S.nA=e.target.value;save();$('nA').textContent=S.nA||'Time A'};
     $('fB').oninput=e=>{S.nB=e.target.value;save();$('nB').textContent=S.nB||'Time B'};
-    $('fT').oninput=e=>{S.tk=e.target.value;save()};
     $('fS').onchange=e=>{S.secs=+e.target.value;save()};
     $('reset').onclick=()=>{S.aw={};S.adj={A:0,B:0};S.shown={};save();render()};
     return;
