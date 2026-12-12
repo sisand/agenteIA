@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Quiz Sisand 2026</title>
-<meta name="claude:search" content="Quiz de fim de ano em dois times para projetar no telão, com perguntas de múltipla escolha sobre os marcos do ano. O apresentador revela a resposta, dá o ponto ao time que acertou e o placar fica sempre visível no topo. Tem cronômetro, rodadas, pergunta final valendo o dobro e tela de vencedor. Lembra um game show de TV ou um Kahoot apresentado.">
+<meta name="claude:search" content="Quiz de fim de ano em dois times para projetar no telão, com 30 perguntas de múltipla escolha em quatro rodadas sobre os marcos do ano. O apresentador revela a resposta, dá o ponto ao time que acertou e o placar fica sempre visível no topo. Tem cronômetro, rodadas, pergunta final valendo o dobro e tela de vencedor. Lembra um game show de TV ou um Kahoot apresentado.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
@@ -87,11 +87,25 @@ const R=[
  {q:'Quantas tabelas tem o banco do Vision, aproximadamente?',o:['150','400','2.000','800'],c:3},
  {q:'Qual produto estava parado, foi refeito e voltou a vender?',o:['Market Connector','VisionDesk','Coach IA','Vision Mobile'],c:0},
  {q:'Qual o endereço da plataforma de atendimento por WhatsApp?',o:['zap.sisand.com.br','ia.sisand.com.br','atende.sisand.com.br','chat.vision.com.br'],c:1},
+ {q:'Qual destes é o nome de um servidor Windows da Sisand?',o:['Jordan','André','Tozetto','Sisandinho'],c:2,n:'O TOZETTO divide com o ULTRABURNSIIS o trabalho que só roda em Windows.'},
+ {q:'Quantas telas de cadastro foram migradas do MVC para o Angular de uma vez só, num teste com o Claude?',o:['44','12','100','7'],c:0},
+ {q:'Com os novos índices do Data Motor, a pesquisa de O.S. caiu de 108 segundos para quanto?',o:['30 s','10 s','2 s','0,6 s'],c:3},
+ {q:'Um verificador aprovava tudo sem olhar porque lia uma cópia atrasada do código. Atrasada em quantos commits?',o:['12','404','99','1.000'],c:1,n:'404, o número do “não encontrado”.'},
  {t:'round',title:'Rodada 3',sub:'Clientes e mercado'},
  {q:'Quantas pessoas usam o Vision, aproximadamente?',o:['800','2 mil','5 mil','15 mil'],c:2},
  {q:'Na proposta da Auge Motos e Sobral Motos, quantos usuários?',o:['405','85','210','1.000'],c:0},
  {q:'Quantas lojas tem o cliente Ramalho, no Maranhão?',o:['12','47','25','90'],c:1},
  {q:'Que nova marca de carros queremos atender com a Dimasa?',o:['Fiat','Toyota','Hyundai','Volkswagen'],c:3},
+ {q:'Qual cliente emitiu a primeira nota fiscal pelo novo motor fiscal, em 13 de outubro?',o:['Grupo Líder','Potiguar','VIMASE','Cabral'],c:2,n:'Uma NF-e às 21:08, em 11,9 segundos.'},
+ {q:'Quantas notas o motor fiscal autorizou entre 13/10 e 07/12?',o:['5 mil','18 mil','120 mil','54 mil'],c:3,n:'53.754 notas, em 171 empresas de 57 clientes. O Grupo Líder lidera, com 6.431.'},
+ {q:'O Vision Assina entrou no lugar de qual serviço, que cancelou o atendimento em outubro?',o:['ViaNuvem','DocuSign','Clicksign','D4Sign'],c:0,n:'17.024 arquivos importados, nenhum com diferença.'},
+ {q:'Em agosto, o cliente mais desatualizado estava havia quantos dias sem atualizar o Vision?',o:['90','640','300','1.200'],c:1,n:'Eram 85 clientes com 9 versões diferentes em campo.'},
+ {t:'round',title:'Rodada 4',sub:'IA na prática'},
+ {q:'O agente Revisões em dia supunha que cada moto rodava quantos km por dia?',o:['10','80','33','150'],c:2,n:'No primeiro lote, 3 donos responderam que nem tinham chegado a 1.000 km. Os convites foram pausados.'},
+ {q:'Na bateria de testes, quantas conversas simuladas o agente de agendamento acertou?',o:['150 de 216','214 de 216','200 de 216','216 de 216'],c:1},
+ {q:'Cada pergunta ao chat de agentes custava R$ 1,33 em junho. Quanto passou a custar em agosto?',o:['R$ 0,90','R$ 0,50','R$ 1,10','R$ 0,15'],c:3},
+ {q:'De cada 10 chamados que o cliente abre, quantos viram card?',o:['3','1','6','9'],c:0},
+ {q:'Em 30 dias, entre julho e agosto, foram 2.150 alterações de código. Quantas saíram de sessões com a IA?',o:['Cerca de 200','Cerca de 700','Cerca de 1.100','Cerca de 1.600'],c:3,n:'1.628, ou 3 em cada 4.'},
  {t:'round',title:'Pergunta final',sub:'Valendo o dobro',x2:1},
  {q:'Qual o valor mínimo por operação do RENAVE definido pela SENATRAN?',o:['R$ 29,90','R$ 9,90','R$ 49,90','R$ 19,90'],c:0,x2:1},
  {t:'end'}
