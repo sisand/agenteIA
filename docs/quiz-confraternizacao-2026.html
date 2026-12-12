@@ -83,19 +83,19 @@ const R=[
  {q:'Quantos tickets o suporte atendeu, em média, por mês de janeiro a novembro de 2026?',o:['800','1.500','2.500','5.100'],c:2,n:'Foram 28.003 tickets abertos no Movidesk de janeiro a novembro: em média 2.546 por mês, cerca de 120 por dia útil.'},
  {q:'Qual o nome da diretriz interna sobre adoção de IA?',o:['“A Chave Vira Aqui”','“IA Para Todos”','“Sisand 2.0”','“Modo Turbo”'],c:0},
  {t:'round',title:'Rodada 2',sub:'Bastidores técnicos'},
- {q:'Qual foi a primeira tela a sair do Delphi?',o:['Ordem de Serviço','Cadastro de Clientes','Nota Fiscal de Entrada','Pedido de Venda'],c:2},
  {q:'Quantas tabelas tem o banco do Vision, aproximadamente?',o:['150','400','2.000','800'],c:3},
  {q:'Qual produto estava parado, foi refeito e voltou a vender?',o:['Market Connector','VisionDesk','Coach IA','Vision Mobile'],c:0},
- {q:'Qual o endereço da plataforma de atendimento por WhatsApp?',o:['zap.sisand.com.br','ia.sisand.com.br','atende.sisand.com.br','chat.vision.com.br'],c:1},
+ {q:'Qual o endereço da plataforma de atendimento por WhatsApp?',o:['zap.sisand.com.br','desk.sisand.com.br','atende.sisand.com.br','chat.vision.com.br'],c:1},
+ {q:'Em que mês de 2026 saiu a versão 100 do Vision?',o:['Março','Setembro','Junho','Dezembro'],c:1,n:'A versão 100.01 foi publicada em 11 de setembro.'},
  {q:'Qual destes é o nome de um servidor Windows da Sisand?',o:['Jordan','André','Tozetto','Sisandinho'],c:2,n:'O TOZETTO divide com o ULTRABURNSIIS o trabalho que só roda em Windows.'},
  {q:'Quantas telas de cadastro foram migradas do MVC para o Angular de uma vez só, num teste com o Claude?',o:['44','12','100','7'],c:0},
  {q:'Com os novos índices do Data Motor, a pesquisa de O.S. caiu de 108 segundos para quanto?',o:['30 s','10 s','2 s','0,6 s'],c:3},
- {q:'Um verificador aprovava tudo sem olhar porque lia uma cópia atrasada do código. Atrasada em quantos commits?',o:['12','404','99','1.000'],c:1,n:'404, o número do “não encontrado”.'},
  {t:'round',title:'Rodada 3',sub:'Clientes e mercado'},
  {q:'Quantas pessoas usam o Vision, aproximadamente?',o:['800','2 mil','5 mil','15 mil'],c:2},
  {q:'Na proposta da Auge Motos e Sobral Motos, quantos usuários?',o:['405','85','210','1.000'],c:0},
  {q:'Quantas lojas tem o cliente Ramalho, no Maranhão?',o:['12','47','25','90'],c:1},
  {q:'Que nova marca de carros queremos atender com a Dimasa?',o:['Fiat','Toyota','Hyundai','Volkswagen'],c:3},
+ {q:'Quantos cupons de revisão nossos clientes enviam por mês, aproximadamente?',o:['22.500','8.000','2.500','60.000'],c:0,n:'Cerca de 22.520 cupons por mês.'},
  {q:'Qual cliente emitiu a primeira nota fiscal pelo novo motor fiscal, em 13 de outubro?',o:['Grupo Líder','Potiguar','VIMASE','Cabral'],c:2,n:'Uma NF-e às 21:08, em 11,9 segundos.'},
  {q:'Quantas notas o motor fiscal autorizou entre 13/10 e 07/12?',o:['5 mil','18 mil','120 mil','54 mil'],c:3,n:'53.754 notas, em 171 empresas de 57 clientes. O Grupo Líder lidera, com 6.431.'},
  {q:'O Vision Assina entrou no lugar de qual serviço, que cancelou o atendimento em outubro?',o:['ViaNuvem','DocuSign','Clicksign','D4Sign'],c:0,n:'17.024 arquivos importados, nenhum com diferença.'},
@@ -107,12 +107,12 @@ const R=[
  {q:'De cada 10 chamados que o cliente abre, quantos viram card?',o:['3','1','6','9'],c:0},
  {q:'Em 30 dias, entre julho e agosto, foram 2.150 alterações de código. Quantas saíram de sessões com a IA?',o:['Cerca de 200','Cerca de 700','Cerca de 1.100','Cerca de 1.600'],c:3,n:'1.628, ou 3 em cada 4.'},
  {t:'round',title:'Pergunta final',sub:'Valendo o dobro',x2:1},
- {q:'Qual o valor mínimo por operação do RENAVE definido pela SENATRAN?',o:['R$ 29,90','R$ 9,90','R$ 49,90','R$ 19,90'],c:0,x2:1},
+ {q:'Quantas motos novas nossos clientes vendem por mês, em média?',tk:1,c:2,x2:1,lbl:'Preencha a média de motos novas vendidas por mês pelos clientes (só o apresentador vê esta caixa)'},
  {t:'end'}
 ];
 const QN=R.filter(r=>r.q).length;
 const L='ABCD';
-const def={i:-1,shown:{},aw:{},adj:{A:0,B:0},nA:'Time A',nB:'Time B',tk:'',secs:30};
+const def={i:-1,shown:{},aw:{},adj:{A:0,B:0},nA:'Time A',nB:'Time B',mt:'',secs:30};
 let S;
 const KEY='quizSisand2026';
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
@@ -120,7 +120,7 @@ const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt=n=>Math.round(n).toLocaleString('pt-BR');
 function tkOpts(){
-  const x=parseInt(String(S.tk).replace(/\D/g,''),10);
+  const x=parseInt(String(S.mt).replace(/\D/g,''),10);
   if(!x)return null;
   const step=x>=1000?100:x>=100?10:1;
   const r=v=>Math.max(step,Math.round(v/step)*step);
@@ -191,14 +191,14 @@ function render(){
     const o=r.tk?tkOpts():r.o;
     let body;
     if(!o){
-      body=`<div class="fill"><label>Preencha a média de tickets por mês (só o apresentador vê esta caixa)<input id="qT" inputmode="numeric" placeholder="Ex.: 1200"></label><button class="pri" id="qTok">Gerar opções</button></div>`;
+      body=`<div class="fill"><label>${esc(r.lbl||'Preencha o número')}<input id="qT" inputmode="numeric" placeholder="Ex.: 5000"></label><button class="pri" id="qTok">Gerar opções</button></div>`;
     }else{
       body=`<div class="opts${shown?' shown':''}">${o.map((t,k)=>`<div class="opt${k===r.c?' ok':''}"><i>${L[k]}</i><span>${esc(t)}</span></div>`).join('')}</div>`;
     }
     m.innerHTML=`<div><span class="tag${r.x2?' x2':''}">${r.x2?'Vale 2 pontos':'Vale 1 ponto'}</span><h1 class="q">${esc(r.q)}</h1></div>
     <div class="timer" id="tbar"><div></div></div>${body}
     ${shown&&r.n?`<div class="note">${esc(r.n)}</div>`:''}`;
-    if(!o){$('qTok').onclick=()=>{S.tk=$('qT').value;save();render()};$('qT').onkeydown=e=>{e.stopPropagation();if(e.key==='Enter')$('qTok').click()};}
+    if(!o){$('qTok').onclick=()=>{S.mt=$('qT').value;save();render()};$('qT').onkeydown=e=>{e.stopPropagation();if(e.key==='Enter')$('qTok').click()};}
   }
   const isQ=!!r.q,aw=S.aw[S.i];
   c.innerHTML=`<div class="g"><button id="prev">← Voltar</button>${isQ?`<button id="tbtn">Cronômetro</button><span class="clock" id="clock">${S.secs}s</span>`:''}</div>
